@@ -1,0 +1,66 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <AssemblyName>GoghShaders</AssemblyName>
+    <RootNamespace>GoghShaders</RootNamespace>
+    <Version>$(GoghShadersVersion)</Version>
+    <Product>GoghShaders</Product>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <EnableDefaultCompileItems>true</EnableDefaultCompileItems>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <DebugType>portable</DebugType>
+    <PathMap>$(MSBuildProjectDirectory)=.</PathMap>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="MelonLoader"><HintPath>$(MelonNet6Dir)\MelonLoader.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>$(MelonNet6Dir)\0Harmony.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Il2CppInterop.Runtime"><HintPath>$(MelonNet6Dir)\Il2CppInterop.Runtime.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Il2CppInterop.Common"><HintPath>$(MelonNet6Dir)\Il2CppInterop.Common.dll</HintPath><Private>false</Private></Reference>
+
+    <Reference Include="Il2Cppmscorlib"><HintPath>$(Il2CppAsmDir)\Il2Cppmscorlib.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Il2CppSystem"><HintPath>$(Il2CppAsmDir)\Il2CppSystem.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Il2CppSystem.Core"><HintPath>$(Il2CppAsmDir)\Il2CppSystem.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(Il2CppAsmDir)\UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.ParticleSystemModule"><HintPath>$(Il2CppAsmDir)\UnityEngine.ParticleSystemModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.AssetBundleModule"><HintPath>$(Il2CppAsmDir)\UnityEngine.AssetBundleModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.IMGUIModule"><HintPath>$(Il2CppAsmDir)\UnityEngine.IMGUIModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.TextRenderingModule"><HintPath>$(Il2CppAsmDir)\UnityEngine.TextRenderingModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.InputLegacyModule"><HintPath>$(Il2CppAsmDir)\UnityEngine.InputLegacyModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.ScreenCaptureModule"><HintPath>$(Il2CppAsmDir)\UnityEngine.ScreenCaptureModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.RenderPipelines.Core.Runtime"><HintPath>$(Il2CppAsmDir)\Unity.RenderPipelines.Core.Runtime.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.RenderPipelines.Universal.Runtime"><HintPath>$(Il2CppAsmDir)\Unity.RenderPipelines.Universal.Runtime.dll</HintPath><Private>false</Private></Reference>
+
+    <Reference Include="Il2CppSequenceAssemblyDefinition"><HintPath>$(Il2CppAsmDir)\Il2CppSequenceAssemblyDefinition.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Il2CppUniTask"><HintPath>$(Il2CppAsmDir)\Il2CppUniTask.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityProcessManager"><HintPath>$(Il2CppAsmDir)\UnityProcessManager.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Assembly-CSharp"><HintPath>$(Il2CppAsmDir)\Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Il2CppDomainAssemblyDefinition"><HintPath>$(Il2CppAsmDir)\Il2CppDomainAssemblyDefinition.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Il2CppViewAssemblyDefinition"><HintPath>$(Il2CppAsmDir)\Il2CppViewAssemblyDefinition.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Il2CppBehaviourAssemblyDefinition"><HintPath>$(Il2CppAsmDir)\Il2CppBehaviourAssemblyDefinition.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.InputSystem"><HintPath>$(Il2CppAsmDir)\Unity.InputSystem.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.UI"><HintPath>$(Il2CppAsmDir)\UnityEngine.UI.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.UIModule"><HintPath>$(Il2CppAsmDir)\UnityEngine.UIModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.TextMeshPro"><HintPath>$(Il2CppAsmDir)\Unity.TextMeshPro.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Il2CppStateVariable"><HintPath>$(Il2CppAsmDir)\Il2CppStateVariable.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Il2CppRotaryHeart.SerializableDictionaryLite"><HintPath>$(Il2CppAsmDir)\Il2CppRotaryHeart.SerializableDictionaryLite.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <!-- shaders/ is the Unity-side source of the effect files, not part of the mod DLL -->
+    <Compile Remove="shaders\**" />
+    <!-- The three effect files ship inside the DLL and are put in the pack folder on start when missing, so one DLL is all a player installs -->
+    <EmbeddedResource Include="pack\shaders.bundle" LogicalName="GoghShaders.pack.shaders.bundle" />
+    <EmbeddedResource Include="pack\agy_noise2d.bin" LogicalName="GoghShaders.pack.agy_noise2d.bin" />
+    <EmbeddedResource Include="pack\agy_cloud3d.bin" LogicalName="GoghShaders.pack.agy_cloud3d.bin" />
+  </ItemGroup>
+
+  <Target Name="DeployToGame" AfterTargets="Build" Condition="'$(DeployToGame)' == 'true'">
+    <MakeDir Directories="$(GoghDir)\Mods" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(GoghDir)\Mods" />
+    <Message Importance="high" Text="GoghShaders deployed to $(GoghDir)\Mods" />
+  </Target>
+</Project>
